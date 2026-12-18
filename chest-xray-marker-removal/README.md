@@ -4,7 +4,7 @@ Pipeline end-to-end per individuare e rimuovere i marker radiopachi (lettere L/R
 frecce, annotazioni) dalle radiografie toraciche: artefatti che le reti neurali
 tendono a usare come scorciatoie decisionali (shortcut learning).
 Il progetto include una dashboard Power BI sulla mortalità per BPCO nel mondo.
-*Progetto di gruppo del corso di Data Analytics – Laurea Magistrale in Data Science
+*Progetto di gruppo del corso di Data Analytics for Business – Laurea Magistrale in Data Science
 per le Strategie Aziendali, Università della Calabria (a.a. 2025/26).*
 
 ## Autori

@@ -4,8 +4,7 @@ Analisi dei requisiti, progettazione e implementazione della base di dati di un
 sistema informativo per un cinema multisala (caso di studio "Cinema Pantheon"):
 vendita di biglietti, abbonamenti e merchandising, gestione dei clienti registrati
 e archivio storico delle vendite.
-*Progetto di gruppo del corso di Sistemi Informativi, Modulo B: Sistemi Informativi
-Aziendali – Laurea Magistrale in Data Science per le Strategie Aziendali,
+*Progetto di gruppo del corso di Sistemi Informativi Aziendali – Laurea Magistrale in Data Science per le Strategie Aziendali,
 Università della Calabria (a.a. 2024/25).*
 
 ## Autori

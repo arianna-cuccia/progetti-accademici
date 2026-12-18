@@ -3,7 +3,7 @@
 Sviluppo e confronto di modelli di reti neurali per prevedere l'esito di una richiesta
 di prestito (approvazione o rifiuto) a partire da informazioni socio-demografiche,
 reddituali e creditizie del richiedente e dalle caratteristiche del finanziamento.
-*Progetto di gruppo del corso di Tecniche di Apprendimento e Reti Neurali – Laurea
+*Progetto di gruppo del corso di Statistica per le Decisioni Aziendali (Modulo A: Tecniche di Apprendimento e Reti Neurali) – Laurea
 Magistrale in Data Science per le Strategie Aziendali, Università della Calabria
 (a.a. 2025/26).*
 

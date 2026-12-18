@@ -4,7 +4,7 @@ Costruzione di una rete bayesiana discreta per modellare le relazioni tra fattor
 di rischio, condizioni cliniche, sintomi e livello di gravità del tumore polmonare,
 con apprendimento della struttura dai dati, integrazione della conoscenza di dominio
 e inferenza probabilistica su scenari clinici.
-*Progetto di gruppo del corso di Tecniche di Apprendimento e Reti Neurali – Laurea
+*Progetto di gruppo del corso di Statistica per le Decisioni Aziendali (Modulo A: Tecniche di Apprendimento e Reti Neurali) – Laurea
 Magistrale in Data Science per le Strategie Aziendali, Università della Calabria
 (a.a. 2025/26).*
 

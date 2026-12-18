@@ -3,7 +3,7 @@
 Analisi grafica delle somiglianze tra vini in base alla composizione chimica e
 dell'associazione tra classi di vino e preferenze di diversi profili di sommelier,
 con tecniche di riduzione della dimensionalità e di analisi delle corrispondenze.
-*Progetto di gruppo del Laboratorio di Metodi Statistici per le Decisioni Aziendali –
+*Progetto di gruppo per il corso di Statistica per le Decisioni Aziendali (Modulo B: Metodi Statistici per le Strategie Aziendali) –
 Laurea Magistrale in Data Science per le Strategie Aziendali, Università della
 Calabria (a.a. 2025/26).*
 

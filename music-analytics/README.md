@@ -3,7 +3,7 @@
 Analisi di un ampio dataset di brani musicali che integra le caratteristiche acustiche
 con l'analisi del sentiment dei testi, per segmentare i brani in gruppi omogenei e
 costruire un sistema di raccomandazione basato sui contenuti.
-*Progetto di gruppo del Modulo di Big Data Analytics – Laurea Magistrale in
+*Progetto di gruppo per il corso di Business Intelligence e Big Data Analysis (Modulo B: Big Data Analysis) Modulo di Big Data Analytics – Laurea Magistrale in
 Data Science per le Strategie Aziendali, Università della Calabria (a.a. 2025/26).*
 
 ## Autori
@@ -42,4 +42,4 @@ metadati e testi delle canzoni: oltre 550.000 brani.
 
 ## Strumenti
 Python (pandas, NumPy, scikit-learn, SciPy, NLTK, TextBlob, Hugging Face Transformers,
-kmodes, UMAP, matplotlib, seaborn, Plotly), Google Colab
+kmodes, UMAP, matplotlib, seaborn, Plotly).

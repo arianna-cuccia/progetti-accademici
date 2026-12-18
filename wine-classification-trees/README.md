@@ -3,7 +3,7 @@
 Previsione della classe di un vino a partire dalla sua composizione chimica,
 confrontando alberi di classificazione (CHAID e CART) e metodi ensemble
 (Bagging, Random Forest e AdaBoost).
-*Progetto di gruppo del Laboratorio di Metodi Statistici per le Decisioni Aziendali –
+*Progetto di gruppo per il corso di Statistica per le Decisioni Aziendali (Modulo B: Metodi Statistici per le Strategie Aziendali) –
 Laurea Magistrale in Data Science per le Strategie Aziendali, Università della
 Calabria (a.a. 2025/26).*
 
