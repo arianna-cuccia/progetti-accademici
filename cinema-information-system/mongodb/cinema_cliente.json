@@ -1,0 +1,56 @@
+[{
+  "_id": {
+    "$oid": "68503a22104570e193e0ac05"
+  },
+  "e-mail": "marco.zucca@gmail.com",
+  "nome": "Marco",
+  "cognome": "Zucca",
+  "genere": "M",
+  "età": 22,
+  "indirizzo": "Via Valleverde 14",
+  "studente": 1,
+  "preferenze": [
+    {
+      "codice": 2,
+      "denominazione": "Commedia"
+    },
+    {
+      "codice": 4,
+      "denominazione": "Drammatico"
+    }
+  ],
+  "sottoscrizione": [
+    ""
+  ]
+},
+{
+  "_id": {
+    "$oid": "68503a22104570e193e0ac04"
+  },
+  "e-mail": "armando.pera@gmail.com",
+  "nome": "Armando",
+  "cognome": "Pera",
+  "genere": "Other",
+  "età": 35,
+  "indirizzo": "Via Marconi 33",
+  "studente": 0,
+  "sottoscrizione": [
+    {
+      "abbonamento": [
+        {
+          "codice": 1,
+          "durata": "Mensile",
+          "prezzo": 30
+        }
+      ],
+      "data inizio": "2025-05-15",
+      "data fine": "2025-06-15"
+    }
+  ],
+  "preferenze": [
+    {
+      "codice": 1,
+      "denominazione": "Animazione"
+    }
+  ]
+}]

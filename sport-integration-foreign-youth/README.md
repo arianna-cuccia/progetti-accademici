@@ -46,8 +46,3 @@ Stata (`mlogit`, `lrtest`, `suest`, `esttab` dal pacchetto *estout*)
 - `code/01_data_preparation.do` – conversione e etichettatura delle variabili
 - `code/02_analysis_mlogit.do` – costruzione delle variabili, analisi descrittiva, modelli e test
 - `report/relazione.pdf` – relazione completa
-
-## Come eseguire il codice
-1. Installare *estout*: `ssc install estout`
-2. Inserire il dataset ISTAT in una cartella `data/` all'interno di questa directory
-3. Eseguire i do-file in ordine numerico

@@ -1,0 +1,92 @@
+<Schema name="Schema">
+  <Cube name="Cube_Movie" visible="true" cache="true" enabled="true">
+    <Table name="fact_movie_weighted">
+    </Table>
+    <Dimension type="StandardDimension" visible="true" foreignKey="id_date" highCardinality="false" name="Dim_Release_Date" caption="Dimensione Temporale (data di uscita del film)">
+      <Hierarchy name="Release_Date" visible="true" hasAll="true" allMemberName="All" primaryKey="id_date">
+        <Table name="dim_release_date">
+        </Table>
+        <Level name="Year" visible="true" table="dim_release_date" column="year" type="Numeric" internalType="int" uniqueMembers="false" levelType="Regular" hideMemberIf="Never" caption="Year">
+        </Level>
+        <Level name="Quarter" visible="true" table="dim_release_date" column="quarter" type="Numeric" internalType="int" uniqueMembers="false" levelType="Regular" hideMemberIf="Never" caption="Quarter">
+        </Level>
+        <Level name="Month" visible="true" table="dim_release_date" column="month" type="Numeric" internalType="int" uniqueMembers="false" levelType="Regular" hideMemberIf="Never" caption="Month">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" visible="true" foreignKey="id_junk_dimension" highCardinality="false" name="Dim_Junk">
+      <Hierarchy name="Production_Country" visible="true" hasAll="true" allMemberName="All" primaryKey="id_junk">
+        <Table name="dim_junk_dimension">
+        </Table>
+        <Level name="Production_Country" visible="true" column="production_country" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never" caption="Production_Country">
+        </Level>
+      </Hierarchy>
+      <Hierarchy name="Director" visible="true" hasAll="true" allMemberName="All" primaryKey="id_junk">
+        <Table name="dim_junk_dimension">
+        </Table>
+        <Level name="Director" visible="true" column="director" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never" caption="Director">
+        </Level>
+      </Hierarchy>
+      <Hierarchy name="Mpaa" visible="true" hasAll="true" allMemberName="All" primaryKey="id_junk">
+        <Table name="dim_junk_dimension">
+        </Table>
+        <Level name="Mpaa" visible="true" column="mpaa" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never" caption="Mpaa">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" visible="true" foreignKey="id_genre" highCardinality="false" name="Genre">
+      <Hierarchy name="Genre" visible="true" hasAll="true" allMemberName="All" primaryKey="id_genre" caption="Genre">
+        <Table name="genre" alias="genre">
+        </Table>
+        <Level name="Genre" visible="true" column="name" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" visible="true" foreignKey="id_actor" highCardinality="false" name="Actor" caption="Actor">
+      <Hierarchy name="Actor" visible="true" hasAll="true" allMemberName="All" primaryKey="id_actor">
+        <Table name="actor" alias="actor">
+        </Table>
+        <Level name="Actor" visible="true" column="name" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" visible="true" foreignKey="id_comp_prod" highCardinality="false" name="Production_Company">
+      <Hierarchy name="Production_Company" visible="true" hasAll="true" primaryKey="id_company">
+        <Table name="company_production" alias="company_production">
+        </Table>
+        <Level name="Production_Company" visible="true" column="name" type="String" internalType="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Measure name="budget" column="w_budget" datatype="Numeric" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="domestic" column="w_domestic" datatype="Numeric" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="international" column="w_international" datatype="Numeric" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="worldwide" column="w_worldwide" datatype="Numeric" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="total_weight" column="weight_factor" aggregator="sum" visible="false">
+    </Measure>
+    <Measure name="w_roi" column="w_roi" aggregator="sum" visible="false">
+    </Measure>
+    <Measure name="w_vote_count" column="w_vote_count" datatype="Numeric" aggregator="sum" visible="false">
+    </Measure>
+    <Measure name="w_vote_average" column="w_vote_average" aggregator="sum" visible="false">
+    </Measure>
+    <Measure name="w_popularity" column="w_popularity" aggregator="sum" visible="false">
+    </Measure>
+    <Measure name="w_runtime" column="w_runtime" aggregator="sum" visible="false">
+    </Measure>
+    <CalculatedMember name="roi" formatString="0.00" formula="[Measures].[w_roi] / [Measures].[total_weight]" dimension="Measures" visible="true">
+    </CalculatedMember>
+    <CalculatedMember name="vote_average" formatString="0.00" formula="[Measures].[w_vote_average] / [Measures].[total_weight]" dimension="Measures" visible="true">
+    </CalculatedMember>
+    <CalculatedMember name="popularity" formatString="0.00" formula="[Measures].[w_popularity] / [Measures].[total_weight]" dimension="Measures" visible="true">
+    </CalculatedMember>
+    <CalculatedMember name="runtime" formatString="#" formula="[Measures].[w_runtime] / [Measures].[total_weight]" dimension="Measures" visible="true">
+    </CalculatedMember>
+    <CalculatedMember name="vote_count" formatString="#,###" formula="[Measures].[w_vote_count] / [Measures].[total_weight]" dimension="Measures" visible="true">
+    </CalculatedMember>
+  </Cube>
+</Schema>

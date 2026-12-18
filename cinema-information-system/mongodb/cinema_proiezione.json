@@ -1,0 +1,62 @@
+[{
+  "_id": {
+    "$oid": "685024c2104570e193e0abf0"
+  },
+  "codice": 1,
+  "dataOra": "2025-05-20 21:00:00",
+  "tecnologia": "3D",
+  "sala": "A",
+  "film": [
+    {
+      "codice": 3,
+      "titolo": "Shrek I",
+      "regista": "Andrew Jenson",
+      "durata": 89,
+      "genere": {
+        "codice": 1,
+        "denominazione": "Animazione"
+      }
+    }
+  ],
+  "biglietti": [
+    {
+      "codice": 1,
+      "posto": {
+        "codice": 1,
+        "numero": 1,
+        "tipologia": "PLATEA"
+      },
+      "listinoBiglietti": {
+        "codice": 13,
+        "studente": 0,
+        "postoVIP": 0,
+        "tecnologia": "3D/IMAX",
+        "merchandising": 1,
+        "importo": 30
+      },
+      "cliente": {
+        "e-mail": "armando.pera@gmail.com",
+        "nome": "Armando",
+        "cognome": "Pera",
+        "genere": "Other",
+        "età": 35,
+        "indirizzo": "Via Marconi 33",
+        "studente": 0
+      },
+      "acquisto": {
+        "merchandising": [
+          {
+            "codice": 1,
+            "descrizione": "t-shirt shrek e ciuchino amici al mare",
+            "taglia": "S",
+            "quantità": 20,
+            "film": 3
+          }
+        ],
+        "cognome": "Pera",
+        "indirizzo": "Via Marconi 33",
+        "nome": "Armando"
+      }
+    }
+  ]
+}]

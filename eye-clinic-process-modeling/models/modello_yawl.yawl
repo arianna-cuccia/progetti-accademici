@@ -1,0 +1,1756 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<specificationSet xmlns="http://www.yawlfoundation.org/yawlschema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="4.0" xsi:schemaLocation="http://www.yawlfoundation.org/yawlschema http://www.yawlfoundation.org/yawlschema/YAWL_Schema4.0.xsd">
+  <specification uri="Yawl_Progetto_Processi_di_Business_-_Cuccia_Maradei">
+    <documentation>No description provided</documentation>
+    <metaData>
+      <creator>39339</creator>
+      <description>No description provided</description>
+      <coverage>5.1.810</coverage>
+      <version>0.52</version>
+      <persistent>false</persistent>
+      <identifier>UID_3a8892a4-4eae-4a76-9a3a-a9a5c4109fb5</identifier>
+    </metaData>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" />
+    <decomposition id="Net" isRootNet="true" xsi:type="NetFactsType">
+      <localVariable>
+        <index>0</index>
+        <name>Codice_Paziente</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>1</index>
+        <name>Nome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>2</index>
+        <name>Cognome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>3</index>
+        <name>Tipo_Intervento</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>4</index>
+        <name>Numero_Stanza</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>5</index>
+        <name>Esito_Analisi</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>false</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>6</index>
+        <name>Prescrizione_Terapia</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>7</index>
+        <name>Disponibilita_Sala</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>false</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>8</index>
+        <name>Farmaci_Somministrati</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>9</index>
+        <name>Info_Mediche_Aggiuntive</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>10</index>
+        <name>Esito_Intervento</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>false</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>11</index>
+        <name>Referto_Operatorio</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>12</index>
+        <name>Numero_Stanza_TP</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>0</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>13</index>
+        <name>Esito_Monitoraggio</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>true</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>14</index>
+        <name>Info_Monitoraggio</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>//</initialValue>
+      </localVariable>
+      <processControlElements>
+        <inputCondition id="InputCondition">
+          <flowsInto>
+            <nextElementRef id="Accettazione_Paziente" />
+          </flowsInto>
+        </inputCondition>
+        <task id="Accettazione_Paziente">
+          <name>Accettazione_Paziente</name>
+          <flowsInto>
+            <nextElementRef id="Sistemazione_Stanza" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Cognome_Paziente&gt;{/Accettazione_Paziente/Cognome_Paziente/text()}&lt;/Cognome_Paziente&gt;" />
+              <mapsTo>Cognome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Tipo_Intervento&gt;{/Accettazione_Paziente/Tipo_Intervento/text()}&lt;/Tipo_Intervento&gt;" />
+              <mapsTo>Tipo_Intervento</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Nome_Paziente&gt;{/Accettazione_Paziente/Nome_Paziente/text()}&lt;/Nome_Paziente&gt;" />
+              <mapsTo>Nome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Codice_Paziente&gt;{/Accettazione_Paziente/Codice_Paziente/text()}&lt;/Codice_Paziente&gt;" />
+              <mapsTo>Codice_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Numero_Stanza&gt;{/Accettazione_Paziente/Numero_Stanza/text()}&lt;/Numero_Stanza&gt;" />
+              <mapsTo>Numero_Stanza</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4779f1d2-c160-4482-b557-4d489e9667a1</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="Accettazione_Paziente" />
+        </task>
+        <task id="Sistemazione_Stanza">
+          <name>Sistemazione_Stanza</name>
+          <flowsInto>
+            <nextElementRef id="Analisi_Preliminari" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Cognome_Paziente&gt;{/Net/Cognome_Paziente/text()}&lt;/Cognome_Paziente&gt;" />
+              <mapsTo>Cognome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Nome_Paziente&gt;{/Net/Nome_Paziente/text()}&lt;/Nome_Paziente&gt;" />
+              <mapsTo>Nome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Numero_Stanza&gt;{/Net/Numero_Stanza/text()}&lt;/Numero_Stanza&gt;" />
+              <mapsTo>Numero_Stanza</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Codice_Paziente&gt;{/Net/Codice_Paziente/text()}&lt;/Codice_Paziente&gt;" />
+              <mapsTo>Codice_Paziente</mapsTo>
+            </mapping>
+          </startingMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-fa40f6fd-7799-46f4-8f7c-0e53bb2337d2</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="Sistemazione_Stanza" />
+        </task>
+        <task id="Analisi_Preliminari">
+          <name>Analisi_Preliminari</name>
+          <flowsInto>
+            <nextElementRef id="Verifica_Disponibilita_Sala" />
+            <predicate ordering="0">/Net/Esito_Analisi/text()='true'</predicate>
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="Terapia_Regolatoria" />
+            <isDefaultFlow />
+          </flowsInto>
+          <join code="xor" />
+          <split code="xor" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Cognome_Paziente&gt;{/Net/Cognome_Paziente/text()}&lt;/Cognome_Paziente&gt;" />
+              <mapsTo>Cognome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Nome_Paziente&gt;{/Net/Nome_Paziente/text()}&lt;/Nome_Paziente&gt;" />
+              <mapsTo>Nome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Tipo_Intervento&gt;{/Net/Tipo_Intervento/text()}&lt;/Tipo_Intervento&gt;" />
+              <mapsTo>Tipo_Intervento</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Codice_Paziente&gt;{/Net/Codice_Paziente/text()}&lt;/Codice_Paziente&gt;" />
+              <mapsTo>Codice_Paziente</mapsTo>
+            </mapping>
+          </startingMappings>
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Esito_Analisi&gt;{/Analisi_Preliminari/Esito_Analisi/text()}&lt;/Esito_Analisi&gt;" />
+              <mapsTo>Esito_Analisi</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Info_Mediche_Aggiuntive&gt;{/Analisi_Preliminari/Info_Mediche_Aggiuntive/text()}&lt;/Info_Mediche_Aggiuntive&gt;" />
+              <mapsTo>Info_Mediche_Aggiuntive</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-fa40f6fd-7799-46f4-8f7c-0e53bb2337d2</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="Analisi_Preliminari" />
+        </task>
+        <task id="Terapia_Regolatoria">
+          <name>Terapia_Regolatoria</name>
+          <flowsInto>
+            <nextElementRef id="Dimissioni" />
+            <isDefaultFlow />
+          </flowsInto>
+          <join code="xor" />
+          <split code="xor" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Cognome_Paziente&gt;{/Net/Cognome_Paziente/text()}&lt;/Cognome_Paziente&gt;" />
+              <mapsTo>Cognome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Nome_Paziente&gt;{/Net/Nome_Paziente/text()}&lt;/Nome_Paziente&gt;" />
+              <mapsTo>Nome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Codice_Paziente&gt;{/Net/Codice_Paziente/text()}&lt;/Codice_Paziente&gt;" />
+              <mapsTo>Codice_Paziente</mapsTo>
+            </mapping>
+          </startingMappings>
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Prescrizione_Terapia&gt;{/Terapia_Regolatoria/Prescrizione_Terapia/text()}&lt;/Prescrizione_Terapia&gt;" />
+              <mapsTo>Prescrizione_Terapia</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-7204ce20-b4d8-479b-9c91-8425b061eba4</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="Terapia_Regolatoria" />
+        </task>
+        <task id="Verifica_Disponibilita_Sala">
+          <name>Verifica_Disponibilita_Sala</name>
+          <flowsInto>
+            <nextElementRef id="Ingresso_In_Sala" />
+            <predicate ordering="0">/Net/Disponibilita_Sala/text()='true'</predicate>
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="Verifica_Disponibilita_Sala" />
+            <isDefaultFlow />
+          </flowsInto>
+          <join code="xor" />
+          <split code="xor" />
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Disponibilita_Sala&gt;{/Verifica_Disponibilita_Sala/Disponibilita_Sala/text()}&lt;/Disponibilita_Sala&gt;" />
+              <mapsTo>Disponibilita_Sala</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-fa40f6fd-7799-46f4-8f7c-0e53bb2337d2</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="user" />
+            <privileges>
+              <privilege>
+                <name>canSkip</name>
+                <set>
+                  <role>RO-fa40f6fd-7799-46f4-8f7c-0e53bb2337d2</role>
+                </set>
+              </privilege>
+            </privileges>
+          </resourcing>
+          <decomposesTo id="Verifica_Disponibilita_Sala" />
+        </task>
+        <task id="Dimissioni">
+          <name>Dimissioni</name>
+          <flowsInto>
+            <nextElementRef id="OutputCondition" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Cognome_Paziente&gt;{/Net/Cognome_Paziente/text()}&lt;/Cognome_Paziente&gt;" />
+              <mapsTo>Cognome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Nome_Paziente&gt;{/Net/Nome_Paziente/text()}&lt;/Nome_Paziente&gt;" />
+              <mapsTo>Nome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Numero_Stanza&gt;{/Net/Numero_Stanza/text()}&lt;/Numero_Stanza&gt;" />
+              <mapsTo>Numero_Stanza</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Codice_Paziente&gt;{/Net/Codice_Paziente/text()}&lt;/Codice_Paziente&gt;" />
+              <mapsTo>Codice_Paziente</mapsTo>
+            </mapping>
+          </startingMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4779f1d2-c160-4482-b557-4d489e9667a1</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="system" />
+          </resourcing>
+          <decomposesTo id="Dimissioni" />
+        </task>
+        <task id="Ingresso_In_Sala">
+          <name>Ingresso_In_Sala</name>
+          <flowsInto>
+            <nextElementRef id="Preparazione_Sala_Operatoria" />
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="Somministrazione_Farmaci" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <resourcing>
+            <offer initiator="user" />
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="Ingresso_In_Sala" />
+        </task>
+        <task id="Preparazione_Sala_Operatoria">
+          <name>Preparazione_Sala_Operatoria</name>
+          <flowsInto>
+            <nextElementRef id="Anestesia" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Tipo_Intervento&gt;{/Net/Tipo_Intervento/text()}&lt;/Tipo_Intervento&gt;" />
+              <mapsTo>Tipo_Intervento</mapsTo>
+            </mapping>
+          </startingMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-fa40f6fd-7799-46f4-8f7c-0e53bb2337d2</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="Preparazione_Sala_Operatoria" />
+        </task>
+        <task id="Somministrazione_Farmaci">
+          <name>Somministrazione_Farmaci</name>
+          <flowsInto>
+            <nextElementRef id="Anestesia" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Cognome_Paziente&gt;{/Net/Cognome_Paziente/text()}&lt;/Cognome_Paziente&gt;" />
+              <mapsTo>Cognome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Nome_Paziente&gt;{/Net/Nome_Paziente/text()}&lt;/Nome_Paziente&gt;" />
+              <mapsTo>Nome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Tipo_Intervento&gt;{/Net/Tipo_Intervento/text()}&lt;/Tipo_Intervento&gt;" />
+              <mapsTo>Tipo_Intervento</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Codice_Paziente&gt;{/Net/Codice_Paziente/text()}&lt;/Codice_Paziente&gt;" />
+              <mapsTo>Codice_Paziente</mapsTo>
+            </mapping>
+          </startingMappings>
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Farmaci_Somministrati&gt;{/Somministrazione_Farmaci/Farmaci_Somministrati/text()}&lt;/Farmaci_Somministrati&gt;" />
+              <mapsTo>Farmaci_Somministrati</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-fa40f6fd-7799-46f4-8f7c-0e53bb2337d2</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="Somministrazione_Farmaci" />
+        </task>
+        <task id="Anestesia">
+          <name>Anestesia</name>
+          <flowsInto>
+            <nextElementRef id="Intervento" />
+          </flowsInto>
+          <join code="and" />
+          <split code="and" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Cognome_Paziente&gt;{/Net/Cognome_Paziente/text()}&lt;/Cognome_Paziente&gt;" />
+              <mapsTo>Cognome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Nome_Paziente&gt;{/Net/Nome_Paziente/text()}&lt;/Nome_Paziente&gt;" />
+              <mapsTo>Nome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Tipo_Intervento&gt;{/Net/Tipo_Intervento/text()}&lt;/Tipo_Intervento&gt;" />
+              <mapsTo>Tipo_Intervento</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Codice_Paziente&gt;{/Net/Codice_Paziente/text()}&lt;/Codice_Paziente&gt;" />
+              <mapsTo>Codice_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Info_Mediche_Aggiuntive&gt;{/Net/Info_Mediche_Aggiuntive/text()}&lt;/Info_Mediche_Aggiuntive&gt;" />
+              <mapsTo>Info_Mediche_Aggiuntive</mapsTo>
+            </mapping>
+          </startingMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-5fe72ab7-8295-49ec-8644-35d329afcbd8</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="Anestesia" />
+        </task>
+        <task id="Intervento">
+          <name>Intervento</name>
+          <flowsInto>
+            <nextElementRef id="Trasporto_Terapia_Intensiva" />
+            <isDefaultFlow />
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="Ricovero_Post_Operatorio" />
+            <predicate ordering="0">/Net/Esito_Intervento/text()='true'</predicate>
+          </flowsInto>
+          <join code="xor" />
+          <split code="xor" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Nome_Paziente&gt;{/Net/Nome_Paziente/text()}&lt;/Nome_Paziente&gt;" />
+              <mapsTo>Nome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Tipo_Intervento&gt;{/Net/Tipo_Intervento/text()}&lt;/Tipo_Intervento&gt;" />
+              <mapsTo>Tipo_Intervento</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Codice_Paziente&gt;{/Net/Codice_Paziente/text()}&lt;/Codice_Paziente&gt;" />
+              <mapsTo>Codice_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Info_Mediche_Aggiuntive&gt;{/Net/Info_Mediche_Aggiuntive/text()}&lt;/Info_Mediche_Aggiuntive&gt;" />
+              <mapsTo>Info_Mediche_Aggiuntive</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Cognome_Paziente&gt;{/Net/Cognome_Paziente/text()}&lt;/Cognome_Paziente&gt;" />
+              <mapsTo>Cognome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Farmaci_Somministrati&gt;{/Net/Farmaci_Somministrati/text()}&lt;/Farmaci_Somministrati&gt;" />
+              <mapsTo>Farmaci_Somministrati</mapsTo>
+            </mapping>
+          </startingMappings>
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Referto_Operatorio&gt;{/Intervento/Referto_Operatorio/text()}&lt;/Referto_Operatorio&gt;" />
+              <mapsTo>Referto_Operatorio</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Esito_Intervento&gt;{/Intervento/Esito_Intervento/text()}&lt;/Esito_Intervento&gt;" />
+              <mapsTo>Esito_Intervento</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-7204ce20-b4d8-479b-9c91-8425b061eba4</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="Intervento" />
+        </task>
+        <task id="Ricovero_Post_Operatorio">
+          <name>Ricovero_Post_Operatorio</name>
+          <flowsInto>
+            <nextElementRef id="Inizio_Degenza" />
+            <isDefaultFlow />
+          </flowsInto>
+          <join code="xor" />
+          <split code="xor" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Cognome_Paziente&gt;{/Net/Cognome_Paziente/text()}&lt;/Cognome_Paziente&gt;" />
+              <mapsTo>Cognome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Nome_Paziente&gt;{/Net/Nome_Paziente/text()}&lt;/Nome_Paziente&gt;" />
+              <mapsTo>Nome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Numero_Stanza&gt;{/Net/Numero_Stanza/text()}&lt;/Numero_Stanza&gt;" />
+              <mapsTo>Numero_Stanza</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Codice_Paziente&gt;{/Net/Codice_Paziente/text()}&lt;/Codice_Paziente&gt;" />
+              <mapsTo>Codice_Paziente</mapsTo>
+            </mapping>
+          </startingMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-fa40f6fd-7799-46f4-8f7c-0e53bb2337d2</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="Ricovero_Post_Operatorio" />
+        </task>
+        <task id="Trasporto_Terapia_Intensiva">
+          <name>Trasporto_Terapia_Intensiva</name>
+          <flowsInto>
+            <nextElementRef id="OutputCondition" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Nome_Paziente&gt;{/Net/Nome_Paziente/text()}&lt;/Nome_Paziente&gt;" />
+              <mapsTo>Nome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Referto_Operatorio&gt;{/Net/Referto_Operatorio/text()}&lt;/Referto_Operatorio&gt;" />
+              <mapsTo>Referto_Operatorio</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Codice_Paziente&gt;{/Net/Codice_Paziente/text()}&lt;/Codice_Paziente&gt;" />
+              <mapsTo>Codice_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Info_Mediche_Aggiuntive&gt;{/Net/Info_Mediche_Aggiuntive/text()}&lt;/Info_Mediche_Aggiuntive&gt;" />
+              <mapsTo>Info_Mediche_Aggiuntive</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Cognome_Paziente&gt;{/Net/Cognome_Paziente/text()}&lt;/Cognome_Paziente&gt;" />
+              <mapsTo>Cognome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Farmaci_Somministrati&gt;{/Net/Farmaci_Somministrati/text()}&lt;/Farmaci_Somministrati&gt;" />
+              <mapsTo>Farmaci_Somministrati</mapsTo>
+            </mapping>
+          </startingMappings>
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Numero_Stanza_TP&gt;{/Trasporto_Terapia_Intensiva/Numero_Stanza_TP/text()}&lt;/Numero_Stanza_TP&gt;" />
+              <mapsTo>Numero_Stanza_TP</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-fa40f6fd-7799-46f4-8f7c-0e53bb2337d2</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="Trasporto_Terapia_Intensiva" />
+        </task>
+        <task id="Inizio_Degenza">
+          <name>Inizio_Degenza</name>
+          <documentation />
+          <flowsInto>
+            <nextElementRef id="Fine_Degenza" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <timer>
+            <trigger>OnEnabled</trigger>
+            <duration>PT10S</duration>
+          </timer>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-fa40f6fd-7799-46f4-8f7c-0e53bb2337d2</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="system" />
+          </resourcing>
+          <decomposesTo id="Degenza" />
+        </task>
+        <task id="Fine_Degenza">
+          <name>Fine_Degenza</name>
+          <flowsInto>
+            <nextElementRef id="Monitoraggio_Parametri" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <resourcing>
+            <offer initiator="user" />
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="ciao" />
+        </task>
+        <task id="Monitoraggio_Parametri">
+          <name>Monitoraggio_Parametri</name>
+          <flowsInto>
+            <nextElementRef id="Attesa_Post_Monitoraggio" />
+            <isDefaultFlow />
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="Dimissioni" />
+            <predicate ordering="0">/Net/Esito_Monitoraggio/text()='true'</predicate>
+          </flowsInto>
+          <join code="xor" />
+          <split code="xor" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Nome_Paziente&gt;{/Net/Nome_Paziente/text()}&lt;/Nome_Paziente&gt;" />
+              <mapsTo>Nome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Tipo_Intervento&gt;{/Net/Tipo_Intervento/text()}&lt;/Tipo_Intervento&gt;" />
+              <mapsTo>Tipo_Intervento</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Codice_Paziente&gt;{/Net/Codice_Paziente/text()}&lt;/Codice_Paziente&gt;" />
+              <mapsTo>Codice_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Info_Mediche_Aggiuntive&gt;{/Net/Info_Mediche_Aggiuntive/text()}&lt;/Info_Mediche_Aggiuntive&gt;" />
+              <mapsTo>Info_Mediche_Aggiuntive</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Esito_Monitoraggio&gt;{/Net/Esito_Monitoraggio/text()}&lt;/Esito_Monitoraggio&gt;" />
+              <mapsTo>Esito_Monitoraggio</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Info_Monitoraggio&gt;{/Net/Info_Monitoraggio/text()}&lt;/Info_Monitoraggio&gt;" />
+              <mapsTo>Info_Monitoraggio</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Cognome_Paziente&gt;{/Net/Cognome_Paziente/text()}&lt;/Cognome_Paziente&gt;" />
+              <mapsTo>Cognome_Paziente</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Numero_Stanza&gt;{/Net/Numero_Stanza/text()}&lt;/Numero_Stanza&gt;" />
+              <mapsTo>Numero_Stanza</mapsTo>
+            </mapping>
+          </startingMappings>
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Esito_Monitoraggio&gt;{/Monitoraggio_Parametri/Esito_Monitoraggio/text()}&lt;/Esito_Monitoraggio&gt;" />
+              <mapsTo>Esito_Monitoraggio</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Info_Monitoraggio&gt;{/Monitoraggio_Parametri/Info_Monitoraggio/text()}&lt;/Info_Monitoraggio&gt;" />
+              <mapsTo>Info_Monitoraggio</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-fa40f6fd-7799-46f4-8f7c-0e53bb2337d2</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="system" />
+          </resourcing>
+          <decomposesTo id="Monitoraggio_Parametri" />
+        </task>
+        <task id="Attesa_Post_Monitoraggio">
+          <name>Attesa_Post_Monitoraggio</name>
+          <flowsInto>
+            <nextElementRef id="Monitoraggio_Parametri" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <timer>
+            <trigger>OnEnabled</trigger>
+            <duration>PT10S</duration>
+          </timer>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-fa40f6fd-7799-46f4-8f7c-0e53bb2337d2</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="system">
+              <allocator>
+                <name>ShortestQueue</name>
+              </allocator>
+            </allocate>
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="Attesa_Post_Monitoraggio" />
+        </task>
+        <outputCondition id="OutputCondition" />
+      </processControlElements>
+    </decomposition>
+    <decomposition id="Accettazione_Paziente" xsi:type="WebServiceGatewayFactsType">
+      <outputParam>
+        <index>0</index>
+        <name>Codice_Paziente</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <outputParam>
+        <index>1</index>
+        <name>Nome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <outputParam>
+        <index>2</index>
+        <name>Cognome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <outputParam>
+        <index>3</index>
+        <name>Tipo_Intervento</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <outputParam>
+        <index>4</index>
+        <name>Numero_Stanza</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="Analisi_Preliminari" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Codice_Paziente</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Nome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Cognome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Tipo_Intervento</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <outputParam>
+        <index>4</index>
+        <name>Esito_Analisi</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <outputParam>
+        <index>5</index>
+        <name>Info_Mediche_Aggiuntive</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="Anestesia" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Codice_Paziente</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Nome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Cognome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Tipo_Intervento</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>4</index>
+        <name>Info_Mediche_Aggiuntive</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="Attesa_Post_Monitoraggio" xsi:type="WebServiceGatewayFactsType">
+      <externalInteraction>automated</externalInteraction>
+    </decomposition>
+    <decomposition id="Degenza" xsi:type="WebServiceGatewayFactsType">
+      <externalInteraction>automated</externalInteraction>
+    </decomposition>
+    <decomposition id="Dimissioni" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Codice_Paziente</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Nome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Cognome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Numero_Stanza</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="Ingresso_In_Sala" xsi:type="WebServiceGatewayFactsType">
+      <externalInteraction>automated</externalInteraction>
+    </decomposition>
+    <decomposition id="Intervento" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Codice_Paziente</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Nome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Cognome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Tipo_Intervento</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>4</index>
+        <name>Info_Mediche_Aggiuntive</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>5</index>
+        <name>Farmaci_Somministrati</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <outputParam>
+        <index>6</index>
+        <name>Esito_Intervento</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <outputParam>
+        <index>7</index>
+        <name>Referto_Operatorio</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="Monitoraggio_Parametri" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Codice_Paziente</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Nome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Cognome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Numero_Stanza</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>4</index>
+        <name>Esito_Monitoraggio</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>5</index>
+        <name>Tipo_Intervento</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>6</index>
+        <name>Info_Mediche_Aggiuntive</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>7</index>
+        <name>Info_Monitoraggio</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <outputParam>
+        <index>4</index>
+        <name>Esito_Monitoraggio</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </outputParam>
+      <outputParam>
+        <index>7</index>
+        <name>Info_Monitoraggio</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="Preparazione_Sala_Operatoria" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Tipo_Intervento</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="Ricovero_Post_Operatorio" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Codice_Paziente</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Nome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Cognome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Numero_Stanza</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="Sistemazione_Stanza" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Codice_Paziente</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Nome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Cognome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Numero_Stanza</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="Somministrazione_Farmaci" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Codice_Paziente</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Nome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Cognome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Tipo_Intervento</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <outputParam>
+        <index>4</index>
+        <name>Farmaci_Somministrati</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="Terapia_Regolatoria" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Codice_Paziente</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Nome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Cognome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <outputParam>
+        <index>3</index>
+        <name>Prescrizione_Terapia</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="Trasporto_Terapia_Intensiva" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Codice_Paziente</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Nome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Cognome_Paziente</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Referto_Operatorio</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>4</index>
+        <name>Info_Mediche_Aggiuntive</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>5</index>
+        <name>Farmaci_Somministrati</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <outputParam>
+        <index>6</index>
+        <name>Numero_Stanza_TP</name>
+        <type>unsignedInt</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="Verifica_Disponibilita_Sala" xsi:type="WebServiceGatewayFactsType">
+      <outputParam>
+        <index>0</index>
+        <name>Disponibilita_Sala</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="ciao" xsi:type="WebServiceGatewayFactsType">
+      <externalInteraction>automated</externalInteraction>
+    </decomposition>
+  </specification>
+  <layout>
+    <locale language="it" country="IT"/>
+    <specification id="Yawl_Progetto_Processi_di_Business_-_Cuccia_Maradei">
+      <size w="103" h="28"/>
+      <net id="Net">
+        <bounds x="0" y="0" w="1045" h="523"/>
+        <frame x="0" y="0" w="1048" h="526"/>
+        <viewport x="0" y="0" w="1048" h="526"/>
+        <vertex id="OutputCondition">
+          <attributes>
+            <bounds x="892" y="268" w="32" h="32"/>
+          </attributes>
+        </vertex>
+        <vertex id="InputCondition">
+          <attributes>
+            <bounds x="88" y="432" w="32" h="32"/>
+          </attributes>
+        </vertex>
+        <container id="Ricovero_Post_Operatorio">
+          <vertex>
+            <attributes>
+              <bounds x="728" y="300" w="32" h="32"/>
+              <backgroundColor>-10027162</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="664" y="332" w="161" h="21"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="Attesa_Post_Monitoraggio">
+          <vertex>
+            <attributes>
+              <bounds x="556" y="392" w="32" h="32"/>
+              <backgroundColor>-26368</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="492" y="424" w="165" h="21"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="Terapia_Regolatoria">
+          <vertex>
+            <attributes>
+              <bounds x="112" y="24" w="32" h="32"/>
+              <backgroundColor>-103</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="68" y="56" w="125" h="20"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="Ingresso_In_Sala">
+          <vertex>
+            <attributes>
+              <bounds x="392" y="156" w="32" h="32"/>
+              <backgroundColor>-10066177</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="361" y="188" w="103" h="20"/>
+            </attributes>
+          </label>
+          <decorator type="AND_split">
+            <position>13</position>
+            <attributes>
+              <bounds x="423" y="156" w="11" h="32"/>
+            </attributes>
+          </decorator>
+        </container>
+        <container id="Dimissioni">
+          <vertex>
+            <attributes>
+              <bounds x="892" y="376" w="32" h="32"/>
+              <backgroundColor>-10027009</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="856" y="408" w="97" h="21"/>
+            </attributes>
+          </label>
+          <decorator type="XOR_join">
+            <position>12</position>
+            <attributes>
+              <bounds x="882" y="376" w="11" h="32"/>
+            </attributes>
+          </decorator>
+        </container>
+        <container id="Fine_Degenza">
+          <vertex>
+            <attributes>
+              <bounds x="436" y="300" w="32" h="32"/>
+              <backgroundColor>-26368</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="404" y="332" w="97" h="21"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="Inizio_Degenza">
+          <vertex>
+            <attributes>
+              <bounds x="572" y="300" w="32" h="32"/>
+              <backgroundColor>-26317</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="540" y="332" w="97" h="21"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="Sistemazione_Stanza">
+          <vertex>
+            <attributes>
+              <bounds x="88" y="252" w="32" h="32"/>
+              <backgroundColor>-6697729</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="40" y="284" w="129" h="21"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="Accettazione_Paziente">
+          <vertex>
+            <attributes>
+              <bounds x="88" y="344" w="32" h="32"/>
+              <backgroundColor>-10027009</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="37" y="376" w="137" h="20"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="Intervento">
+          <vertex>
+            <attributes>
+              <bounds x="700" y="156" w="32" h="32"/>
+              <backgroundColor>-10066177</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="672" y="188" w="97" h="21"/>
+            </attributes>
+          </label>
+          <decorator type="XOR_split">
+            <position>13</position>
+            <attributes>
+              <bounds x="731" y="156" w="11" h="32"/>
+            </attributes>
+          </decorator>
+        </container>
+        <container id="Verifica_Disponibilita_Sala">
+          <vertex>
+            <attributes>
+              <bounds x="248" y="156" w="32" h="32"/>
+              <backgroundColor>-10066177</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="184" y="188" w="160" h="20"/>
+            </attributes>
+          </label>
+          <decorator type="XOR_split">
+            <position>13</position>
+            <attributes>
+              <bounds x="279" y="156" w="11" h="32"/>
+            </attributes>
+          </decorator>
+          <decorator type="XOR_join">
+            <position>12</position>
+            <attributes>
+              <bounds x="238" y="156" w="11" h="32"/>
+            </attributes>
+          </decorator>
+        </container>
+        <container id="Preparazione_Sala_Operatoria">
+          <vertex>
+            <attributes>
+              <bounds x="492" y="80" w="32" h="32"/>
+              <backgroundColor>-10066177</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="420" y="112" w="181" h="21"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="Anestesia">
+          <vertex>
+            <attributes>
+              <bounds x="584" y="156" w="32" h="32"/>
+              <backgroundColor>-10066177</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="548" y="188" w="97" h="21"/>
+            </attributes>
+          </label>
+          <decorator type="AND_join">
+            <position>12</position>
+            <attributes>
+              <bounds x="574" y="156" w="11" h="32"/>
+            </attributes>
+          </decorator>
+        </container>
+        <container id="Analisi_Preliminari">
+          <vertex>
+            <attributes>
+              <bounds x="88" y="156" w="32" h="32"/>
+              <backgroundColor>-6697729</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="48" y="188" w="121" h="21"/>
+            </attributes>
+          </label>
+          <decorator type="XOR_split">
+            <position>13</position>
+            <attributes>
+              <bounds x="119" y="156" w="11" h="32"/>
+            </attributes>
+          </decorator>
+        </container>
+        <container id="Trasporto_Terapia_Intensiva">
+          <vertex>
+            <attributes>
+              <bounds x="728" y="64" w="32" h="32"/>
+              <backgroundColor>-65536</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="659" y="96" w="171" h="20"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="Monitoraggio_Parametri">
+          <vertex>
+            <attributes>
+              <bounds x="732" y="380" w="32" h="32"/>
+              <backgroundColor>-10027162</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="677" y="424" w="143" h="20"/>
+            </attributes>
+          </label>
+          <decorator type="XOR_split">
+            <position>11</position>
+            <attributes>
+              <bounds x="732" y="411" w="32" h="11"/>
+            </attributes>
+          </decorator>
+          <decorator type="XOR_join">
+            <position>10</position>
+            <attributes>
+              <bounds x="732" y="370" w="32" h="11"/>
+            </attributes>
+          </decorator>
+        </container>
+        <container id="Somministrazione_Farmaci">
+          <vertex>
+            <attributes>
+              <bounds x="492" y="236" w="32" h="32"/>
+              <backgroundColor>-10066177</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="428" y="268" w="161" h="21"/>
+            </attributes>
+          </label>
+        </container>
+        <flow source="Terapia_Regolatoria" target="Dimissioni">
+          <ports in="13" out="4"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+            <points>
+              <value x="143" y="39,5"/>
+              <value x="880" y="40"/>
+              <value x="887" y="384"/>
+            </points>
+          </attributes>
+        </flow>
+        <flow source="Sistemazione_Stanza" target="Analisi_Preliminari">
+          <ports in="10" out="11"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Ricovero_Post_Operatorio" target="Inizio_Degenza">
+          <ports in="12" out="13"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Analisi_Preliminari" target="Terapia_Regolatoria">
+          <ports in="2" out="11"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Inizio_Degenza" target="Fine_Degenza">
+          <ports in="12" out="13"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+            <points>
+              <value x="596" y="315,5"/>
+              <value x="479" y="315,5"/>
+            </points>
+          </attributes>
+        </flow>
+        <flow source="Fine_Degenza" target="Monitoraggio_Parametri">
+          <ports in="11" out="2"/>
+          <attributes>
+            <lineStyle>13</lineStyle>
+            <points>
+              <value x="451,5" y="331"/>
+              <value x="596" y="360"/>
+              <value x="747,5" y="370"/>
+            </points>
+          </attributes>
+        </flow>
+        <flow source="Somministrazione_Farmaci" target="Anestesia">
+          <ports in="13" out="0"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Monitoraggio_Parametri" target="Dimissioni">
+          <ports in="0" out="2"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Preparazione_Sala_Operatoria" target="Anestesia">
+          <ports in="13" out="4"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Intervento" target="Trasporto_Terapia_Intensiva">
+          <ports in="2" out="11"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="InputCondition" target="Accettazione_Paziente">
+          <ports in="10" out="11"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Anestesia" target="Intervento">
+          <ports in="13" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Dimissioni" target="OutputCondition">
+          <ports in="10" out="11"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Accettazione_Paziente" target="Sistemazione_Stanza">
+          <ports in="10" out="11"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Ingresso_In_Sala" target="Preparazione_Sala_Operatoria">
+          <ports in="3" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Verifica_Disponibilita_Sala" target="Verifica_Disponibilita_Sala">
+          <ports in="2" out="2"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+            <points>
+              <value x="289" y="171,5"/>
+              <value x="309" y="171,5"/>
+              <value x="309" y="136"/>
+              <value x="218" y="136"/>
+              <value x="218" y="171,5"/>
+              <value x="238" y="171,5"/>
+            </points>
+          </attributes>
+        </flow>
+        <flow source="Monitoraggio_Parametri" target="Attesa_Post_Monitoraggio">
+          <ports in="4" out="13"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Verifica_Disponibilita_Sala" target="Ingresso_In_Sala">
+          <ports in="2" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Intervento" target="Ricovero_Post_Operatorio">
+          <ports in="3" out="10"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Attesa_Post_Monitoraggio" target="Monitoraggio_Parametri">
+          <ports in="10" out="0"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Trasporto_Terapia_Intensiva" target="OutputCondition">
+          <ports in="13" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Ingresso_In_Sala" target="Somministrazione_Farmaci">
+          <ports in="3" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="Analisi_Preliminari" target="Verifica_Disponibilita_Sala">
+          <ports in="2" out="2"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+      </net>
+    </specification>
+  </layout>
+</specificationSet>
