@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# R
+.Rhistory
+.RData
+.Rapp.history
+.Rproj.user/
+
+# Stata
+*.smcl
+
+# Data
+data/
+*.dta
+*.sav
+*.rds
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
